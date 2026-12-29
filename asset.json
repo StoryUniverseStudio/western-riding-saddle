@@ -1,0 +1,52 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "schema": 1,
+  "name": "western-riding-saddle",
+  "title": "Western riding saddle",
+  "description": "A complete, well-used western saddle for Blender, with silver conchos, tassels, stirrups and a rolled oilskin coat.",
+  "version": "1.0.0",
+  "type": "assembly",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/western-riding-saddle",
+  "tags": [
+    "1990s",
+    "horse",
+    "leather",
+    "riding",
+    "saddle",
+    "saddlery",
+    "travel",
+    "western"
+  ],
+  "thumbnail": "images/thumbnail.jpg",
+  "blender": {
+    "tested": "5.3"
+  },
+  "dependencies": {
+    "open": {
+      "StoryUniverseStudio/concho": "1.0.0",
+      "StoryUniverseStudio/leather-tooled": "1.0.0",
+      "StoryUniverseStudio/oilskin-roll": "1.0.0",
+      "StoryUniverseStudio/suede": "1.0.0",
+      "StoryUniverseStudio/wool": "1.0.0"
+    },
+    "build": {
+      "StoryUniverseStudio/concho": "1.0.0",
+      "StoryUniverseStudio/leather-strap": "1.0.0",
+      "StoryUniverseStudio/leather-tassel": "1.0.0",
+      "StoryUniverseStudio/leather-tooled": "1.0.0",
+      "StoryUniverseStudio/metal-buckle": "1.0.0",
+      "StoryUniverseStudio/oilskin-roll": "1.0.0",
+      "StoryUniverseStudio/suede": "1.0.0",
+      "StoryUniverseStudio/western-saddle": "1.0.0",
+      "StoryUniverseStudio/western-stirrup": "1.0.0",
+      "StoryUniverseStudio/wool": "1.0.0"
+    }
+  },
+  "release_files": {
+    "Western riding saddle - Hero.blend": {
+      "size": 83262620,
+      "sha256": "ec5889671d74dcefc2e04cb3a078963017088eb5482bcdf7ff09ae9df38e568a"
+    }
+  }
+}
