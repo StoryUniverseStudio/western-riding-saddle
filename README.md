@@ -20,16 +20,9 @@ git clone https://github.com/StoryUniverseStudio/western-riding-saddle
 python3 asset-format/asset_tool.py fetch western-riding-saddle
 ```
 
-Then append the collection **Western riding saddle, on a horse** from the file you need:
+Then link or append the collection **Western riding saddle, on a horse** from `Western riding saddle, on a horse.blend`.
 
-| File | For | Faces |
-|---|---|---|
-| `Western riding saddle - Hero.blend` | Close-ups | 2,324,460 |
-| `Western riding saddle - Standard.blend` | Normal shots | 159,258 |
-| `Western riding saddle - Background.blend` | Filling a scene | 8,314 |
-| `Western riding saddle.blend` | Changing the saddle | |
-
-Move or turn it with its empty. Made and tested in Blender 5.3. Older versions haven't been tested.
+The file has no scripts inside. Move or turn the saddle with its empty. Made and tested in Blender 5.3. Older versions haven't been tested.
 
 ## On a horse
 
@@ -43,12 +36,13 @@ There's no horse here, so the girth hangs round an imaginary one. The horse's he
 
 ## Changing it
 
-Open `Western riding saddle.blend`, which keeps every modifier.
+Open `Western riding saddle, on a horse.blend`. Every piece keeps its modifiers.
 
 - **Leave things off** by deleting them: the coat and its straps, the tassels, or the conchos.
 - **Age it** with **Edge wear**, **Dirt**, **Creases** and **Seed** on each piece.
 - **Reshape a strap** by editing its curve.
-- **Nothing follows anything else.** If you resize the saddle, change the sizes in `source/western_riding_saddle.py` and run the build script, which fits the rest again.
+- **The straps round the coat refit themselves** if the coat changes shape, except where their ends overlap. They use [Lay on surface](https://github.com/StoryUniverseStudio/lay-on-surface). To delete the coat, delete its straps and their loops too.
+- **Everything else stays where it is.** If you resize the saddle, move the rest yourself.
 
 ![Close-up of the carving, conchos and tassels](images/close-up.jpg)
 
@@ -69,23 +63,29 @@ It's modelled on a well-used western saddle from the 1990s. It isn't a copy of a
 | Discs | [Concho](https://github.com/StoryUniverseStudio/concho) |
 | Tassels and ties | [Leather tassel](https://github.com/StoryUniverseStudio/leather-tassel) |
 | Coat | [Oilskin roll](https://github.com/StoryUniverseStudio/oilskin-roll) |
-| Straps and girth | [Leather strap](https://github.com/StoryUniverseStudio/leather-strap) |
+| Straps and girth | [Leather strap](https://github.com/StoryUniverseStudio/leather-strap) and [Lay on surface](https://github.com/StoryUniverseStudio/lay-on-surface) |
 | Girth buckles | [Metal buckle](https://github.com/StoryUniverseStudio/metal-buckle) |
-
-## Getting the Hero file
-
-`Western riding saddle - Hero.blend` is 83 MB, so it's attached to the [release](https://github.com/StoryUniverseStudio/western-riding-saddle/releases) and doesn't come with a clone. Either:
-
-- **Use the tool:** put [Asset format](https://github.com/StoryUniverseStudio/asset-format) beside this folder and run `python3 asset-format/asset_tool.py fetch western-riding-saddle`. It downloads the file and checks it.
-- **Or by hand:** download `Western.riding.saddle.-.Hero.blend` from the release, rename it to `Western riding saddle - Hero.blend`, and put it in this folder.
 
 ## Rebuilding it
 
-`python3 asset-format/asset_tool.py fetch western-riding-saddle --build` gets everything needed. Then, from this folder, run:
+You only need this if you change the design. The saddle is described in `Western riding saddle, on a horse.json`, which lists the parts, their settings and where each piece goes. There are no scripts here. The shared compiler in [asset-format](https://github.com/StoryUniverseStudio/asset-format) builds the Blender files from it:
 
 ```
-blender -b --factory-startup --python-exit-code 1 -P source/build.py
+python3 asset-format/asset_tool.py fetch western-riding-saddle --build
+blender -b --factory-startup --python-exit-code 1 -P asset-format/compile.py -- "western-riding-saddle/Western riding saddle, on a horse.json" --make adjustable
 ```
+
+## Ready-made versions
+
+These are plain meshes that can't be adjusted, for finished scenes. They aren't stored here. Build one with `--make`, such as `--make "Western riding saddle, on a horse:Standard"`, or leave out `--make` to build everything.
+
+| Level | For | Faces |
+|---|---|---|
+| Hero | Close-ups | 2,323,474 |
+| Standard | Normal shots | 159,194 |
+| Background | Filling a scene | 8,342 |
+
+How recipes work is explained in [RECIPES.md](https://github.com/StoryUniverseStudio/asset-format/blob/v1.6.2/RECIPES.md).
 
 Notes for AI agents are in [AGENTS.md](AGENTS.md). The version and exact versions of what this needs are in [asset.json](asset.json), in a [format](https://github.com/StoryUniverseStudio/asset-format) that programs can read.
 
@@ -106,7 +106,7 @@ See [Poly Haven's licence page](https://polyhaven.com/license) for their terms.
 
 This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https://www.anthropic.com/) (model ID `claude-opus-5-6`) in [Claude Code](https://claude.com/claude-code).
 
-- **What the AI did:** wrote the Blender Python scripts that generate the models and materials, chose the textures, rendered the previews and wrote this readme.
+- **What the AI did:** wrote the recipe, and the scripts behind the models and materials, chose the textures, rendered the previews and wrote this readme.
 - **What a person did:** directed the work, set the quality target and reviewed the results.
 - **What isn't from this process:** the leather and wool textures, which are from Poly Haven, as credited above.
 
@@ -116,4 +116,5 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **2.0.0:** now built from a recipe instead of its own scripts. The adjustable file is now called `Western riding saddle, on a horse.blend`, like its collection. The straps round the coat now follow it. Everything else looks the same. Ready-made files are no longer stored here, because the recipe can build them. The old files and scripts are in version 1.0.0
 - **1.0.0:** first version
