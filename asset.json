@@ -4,7 +4,7 @@
   "name": "western-riding-saddle",
   "title": "Western riding saddle",
   "description": "A complete, well-used western saddle for Blender, with silver conchos, tassels, stirrups and a rolled oilskin coat.",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "type": "assembly",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/western-riding-saddle",
@@ -15,7 +15,7 @@
     "open": {
       "StoryUniverseStudio/concho": "1.1.0",
       "StoryUniverseStudio/lay-on-surface": "1.2.0",
-      "StoryUniverseStudio/leather-strap": "1.3.0",
+      "StoryUniverseStudio/leather-strap": "1.4.0",
       "StoryUniverseStudio/leather-tassel": "1.1.0",
       "StoryUniverseStudio/leather-tooled": "1.0.1",
       "StoryUniverseStudio/metal-buckle": "1.2.0",
@@ -26,10 +26,10 @@
       "StoryUniverseStudio/wool": "1.0.1"
     },
     "build": {
-      "StoryUniverseStudio/asset-format": "1.7.2",
+      "StoryUniverseStudio/asset-format": "1.14.2",
       "StoryUniverseStudio/concho": "1.1.0",
       "StoryUniverseStudio/lay-on-surface": "1.2.0",
-      "StoryUniverseStudio/leather-strap": "1.3.0",
+      "StoryUniverseStudio/leather-strap": "1.4.0",
       "StoryUniverseStudio/leather-tassel": "1.1.0",
       "StoryUniverseStudio/leather-tooled": "1.0.1",
       "StoryUniverseStudio/metal-buckle": "1.2.0",

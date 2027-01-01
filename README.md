@@ -116,6 +116,7 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **2.0.2:** rebuilt with the newest version of every part. Fixes the straps, whose saved settings were mixed up by Leather strap 1.4.0: some lost their holes or had the wrong ends, and all opened at Hero detail. They look as they did before that update
 - **2.0.1:** its file list names the newest version of every part, and its recipe passes the new check on moving parts. It looks and works the same as before
 - **2.0.0:** now built from a recipe instead of its own scripts. The adjustable file is now called `Western riding saddle, on a horse.blend`, like its collection. The straps round the coat now follow it. Everything else looks the same. Ready-made files are no longer stored here, because the recipe can build them. The old files and scripts are in version 1.0.0
 - **1.0.0:** first version
